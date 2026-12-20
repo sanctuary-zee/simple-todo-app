@@ -1,0 +1,357 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Colors */
+:root {
+  --accent: #3b7a2a;
+  --accent-dark: #2f6221;
+  --danger: #c0392b;
+  --danger-dark: #a02e22;
+  --border: #d0d7de;
+  --bg-side: #f4f6f8;
+}
+
+/* Page Layout */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  color: #222;
+  background: #fff;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+/* Left Pane */
+#sidebar {
+  width: 300px;
+  min-width: 240px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-side);
+  padding: 14px;
+  overflow-y: auto;
+}
+
+#sidebar h1 {
+  font-size: 18px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+}
+
+.toolbar {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.group-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #667;
+  margin-bottom: 5px;
+}
+
+.group-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.group-buttons button {
+  flex: 1;
+  white-space: nowrap;
+  padding: 6px 4px;
+}
+
+.group + .group {
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+/* Buttons */
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid #b5bec8;
+  background: linear-gradient(#fff, #eef1f4);
+  color: #222;
+  cursor: pointer;
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0,0,0,.08);
+  transition: background .15s, border-color .15s, box-shadow .15s, transform .05s;
+}
+
+button:hover:not(:disabled) {
+  background: linear-gradient(#fff, #e1e8ef);
+  border-color: #8d99a6;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+button:focus-visible {
+  outline: 2px solid #6aa84f;
+  outline-offset: 1px;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent-dark);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+button.danger {
+  color: var(--danger);
+  border-color: #e0b4ae;
+  background: #fff;
+}
+
+button.danger:hover:not(:disabled) {
+  background: var(--danger);
+  border-color: var(--danger-dark);
+  color: #fff;
+}
+
+button.danger-solid {
+  background: var(--danger);
+  border-color: var(--danger-dark);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.danger-solid:hover {
+  background: var(--danger-dark);
+}
+
+button.small {
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+#tree,
+#tree ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 16px;
+}
+
+#tree {
+  padding-left: 0;
+}
+
+/* Project Tree */
+.node {
+  display: flex;
+  align-items: center;
+  padding: 5px 6px;
+  cursor: pointer;
+  border-radius: 4px;
+  border-left: 3px solid transparent;
+}
+
+.node:hover {
+  background: #e3e9ef;
+}
+
+.node.selected {
+  background: #d6e8c4;
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+.node .toggle {
+  width: 18px;
+  text-align: center;
+  color: #555;
+  user-select: none;
+  font-weight: 700;
+}
+
+.node .toggle:hover {
+  color: #000;
+}
+
+.node .name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.node .badge {
+  background: #dde3ea;
+  color: #444;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+.node.selected .badge {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Right Pane */
+#content {
+  flex: 1;
+  padding: 24px 36px;
+  overflow-y: auto;
+}
+
+#content h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+#todo-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+#todo-input {
+  flex: 1;
+  padding: 9px 10px;
+  border: 2px solid var(--danger);
+  border-radius: 4px;
+  font: inherit;
+}
+
+#todo-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(192,57,43,.15);
+}
+
+#todo-input:disabled {
+  border-color: #ccc;
+  background: #f6f6f6;
+}
+
+#todos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#todos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  border-radius: 4px;
+}
+
+#todos li:hover {
+  background: #f7f9fb;
+}
+
+#todos li.done .text {
+  text-decoration: line-through;
+  color: #888;
+}
+
+#todos .text {
+  flex: 1;
+}
+
+#todos input[type=checkbox] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#count {
+  color: #666;
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+/* Dialog */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-box {
+  background: #fff;
+  width: 380px;
+  max-width: 90vw;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.modal-box h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.modal-box p {
+  margin: 0 0 14px;
+  color: #444;
+  line-height: 1.4;
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font: inherit;
+  margin-bottom: 16px;
+}
+
+.modal-box input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59,122,42,.2);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.modal-actions button {
+  min-width: 80px;
+}

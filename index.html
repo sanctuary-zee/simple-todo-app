@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To Do List</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <h1>To Do List</h1>
+    <div class="toolbar">
+      <div class="group">
+        <span class="group-label">Create</span>
+        <div class="group-buttons">
+          <button id="add-root" class="primary">New Project</button>
+          <button id="add-child">New Sub-Project</button>
+        </div>
+      </div>
+      <div class="group">
+        <span class="group-label">Edit</span>
+        <div class="group-buttons">
+          <button id="rename">Rename</button>
+          <button id="delete-node" class="danger">Delete</button>
+        </div>
+      </div>
+    </div>
+    <ul id="tree"></ul>
+  </aside>
+  <main id="content">
+    <h2 id="title">Select a Project</h2>
+    <form id="todo-form">
+      <input id="todo-input" type="text" placeholder="Add New Task or Note..." autocomplete="off" disabled>
+      <button type="submit" class="primary" disabled>Add</button>
+    </form>
+    <ul id="todos"></ul>
+    <p id="count"></p>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden">
+  <form id="modal-box" class="modal-box">
+    <h3 id="modal-title"></h3>
+    <p id="modal-message"></p>
+    <input id="modal-input" type="text" autocomplete="off">
+    <div class="modal-actions">
+      <button type="button" id="modal-cancel">Cancel</button>
+      <button type="submit" id="modal-ok" class="primary">OK</button>
+    </div>
+  </form>
+</div>
+<script src="index.js"></script>
+</body>
+</html>
