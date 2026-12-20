@@ -1,18 +1,19 @@
-Todo List
+# Todo List
 
-A minimal web app that works as a to-do list or a simple note keeper.
-The left pane shows a tree of projects and sub-projects.
-The right pane shows the items in whichever project you select.
+A minimal web app that works as a to-do list or a simple note keeper. The left pane shows a tree of projects and sub-projects. The right pane shows the items in whichever project you select.
 
-Features
--Create, rename and delete projects and nested sub-projects.
--Add, check off and delete todo items, which also work as quick notes.
--Drag items to rearrange them.
--Open-item counts on each project.
--Data saved in your browser's local storage, with no backend or login.
+## Features
 
-Usage
-Open index.html in a browser, or visit the GitHub Pages site.
+- Create, rename and delete projects and nested sub-projects
+- Add, check off and delete todo items, which also work as quick notes
+- Drag items to rearrange them
+- Open-item counts on each project
+- Data saved in your browser's local storage, with no backend or login
 
-Notes
+## Usage
+
+Open `index.html` in a browser, or visit the GitHub Pages site.
+
+## Notes
+
 Data is stored per browser and per address, so it does not sync between devices.
