@@ -101,7 +101,7 @@
     var list = $("todos");
     list.innerHTML = "";
     input.disabled = btn.disabled = !n;
-    if (!n) { $("title").textContent = "Select a project"; $("count").textContent = ""; return; }
+    if (!n) { $("title").textContent = "Select a Project"; $("count").textContent = ""; return; }
     $("title").textContent = n.name;
     n.todos.forEach(function (t) {
       var li = document.createElement("li");
@@ -158,7 +158,7 @@
   function addNode(parent) {
     var p = parent ? find(parent) : null;
     openDialog({
-      title: p ? "New sub-project in " + p.name : "New project",
+      title: p ? "New Sub-Project in " + p.name : "New Project",
       input: true,
       okLabel: "Create",
       onOk: function (name) {
@@ -177,7 +177,7 @@
     var n = find(data.selected);
     if (!n) return;
     openDialog({
-      title: "Rename project",
+      title: "Rename Project",
       input: true,
       value: n.name,
       okLabel: "Save",
@@ -189,7 +189,7 @@
     if (!n) return;
     var ids = [n.id].concat(descendants(n.id));
     openDialog({
-      title: "Delete project",
+      title: "Delete Project",
       message: 'Delete "' + n.name + '" and everything inside it? This cannot be undone.',
       okLabel: "Delete",
       danger: true,
